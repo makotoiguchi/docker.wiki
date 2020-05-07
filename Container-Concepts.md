@@ -89,6 +89,60 @@ bash-4.2# exit
 exit
 ```
 
-***
+**Notes**
 * On some references, binaries are placed only under <chroot>/bin/
 * To-do: SSH with chroot
+
+***
+# Namespaces
+Linux kernel may partition kernel resources so that one group of processes **see **the same resources allocated to this group, while another group of processes sees different resources.
+
+* User - security: UIDs and GUIDs. Can be nested up to 32 times
+* IPC - inter process communication inside the same namespace
+* UTS - unix time sharing. Allows different hostname and domain name on each process
+* Mount - independent visible mount points
+* PID - independent set of PIDs
+* Network - independent network stack
+* (Cgroups - limit the ability to **access** resources)
+
+## Network Namespaces
+
+Quick example to test a Network Namespace specific rule
+```
+$ sudo ip netns add sample1
+$ sudo ip netns list
+sample1
+
+$ sudo iptables -L
+
+$ sudo ip netns exec sample1 iptables -L
+(only for this namespace)
+
+$ sudo ip netns exec sample1 bash
+(becomes root user of this net NS)
+# iptables -L
+
+# iptables -A INPUT -p tcp -m tcp --dport 80 -j ACCEPT
+# iptables -L
+(new rule added)
+
+# exit
+
+$ sudo iptables -L
+(NS rule is not present)
+```
+
+***
+# Cgroups or Control Groups (or Subsystems or Resource Controllers)
+Limits/accounts for/isolates the access of a process to system resources.
+(A subsystem is a kernel component that modifies the behavior of the processes in a cgroup. )
+
+* blkio - IO
+* cpu - cpu usage (per cpu)
+* cpuacct - automatic reports of cpu resource usage
+* cpuset - pin process to a cpu
+* devices - access to devices
+* freezer - suspend/resume tasks in a cgroup
+* memory - limit and track memory usage down to the memory page (or even swap)
+* net_cls - tags net packages with **classid** idetifying the originating cgroup. (Allows QoS)
+* net_prio - dinamically manage network traffic priority
