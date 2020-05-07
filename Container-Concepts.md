@@ -88,3 +88,7 @@ bash: cat: command not found
 bash-4.2# exit
 exit
 ```
+
+***
+* On some references, binaries are placed only under <chroot>/bin/
+* To-do: SSH with chroot
