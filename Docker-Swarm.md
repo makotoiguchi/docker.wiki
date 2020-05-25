@@ -51,5 +51,9 @@ docker service create --replicas 2 -p 80:80 --name myweb nginx
 
 docker service ls
 docker service ps myweb
-# shows all running replicas
+# shows all running replicas - they could be running on any nodes
 ```
+
+By building a Swarm service, we may access it from any node we want (manager/worker).
+
+If a node crashes and comes back up, Swarm will recreate the service instance on an available node.
