@@ -1,6 +1,8 @@
 Docker is the container runtime platform. Kubernetes is the container orchestration.
 Docker Swarm X Kubernetes? They are different.
 
+> Kubernetes is written in Golang and it was based on Google's Borg written in C++
+
 # Flow
 * User inputs command to Master
 * Master uses **kube-scheduler** to decide which Kubernetes Worker to deploy a new request to
