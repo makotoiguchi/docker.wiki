@@ -21,10 +21,10 @@ Docker Swarm X Kubernetes? They are different.
    * endpoint controller -
    * service account and token controller - create default accounts and api tokens
 * **cloud-controller manager** - runs controllers that interact with a cloud provider
-   * node controller
-   * route controller
-   * service controller
-   * volume controller
+   * node controller - responsible for updating kubernetes nodes using cloud APIs and deleting kubernetes nodes that were deleted on your cloud
+   * route controller - responsible for setting up network routes on your cloud
+   * service controller - responsible for load balancers on your cloud against services of type LoadBalancer
+   * volume controller - create, attach and mount volumes. Orchestrate volumes.
 
 ## Worker Node
 * **kubelet**- master manages the nodes through kubelet, which is also responsible for the communication back to the master
