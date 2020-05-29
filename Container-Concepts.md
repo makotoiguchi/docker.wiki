@@ -134,16 +134,18 @@ $ sudo iptables -L
 
 ***
 # Cgroups or Control Groups (or Subsystems or Resource Controllers)
+Allocate resources among user-defined groups of tasks (processes) running on a system.
+Fine-grained control over allocating, prioritizing, denying, managing, and monitoring system resources. 
 Limits/accounts for/isolates the access of a process to system resources.
 
 > A subsystem is a kernel component that modifies the behavior of the processes in a cgroup.
 
-* blkio - IO
-* cpu - cpu usage (per cpu)
-* cpuacct - automatic reports of cpu resource usage
-* cpuset - pin process to a cpu
-* devices - access to devices
+* blkio - controls and monitors access to I/O on block devices by tasks in cgroups
+* cpu - schedules CPU access to cgroups
+* cpuacct - generates automatic reports on CPU resources used by the tasks in a cgroup, including tasks in child groups
+* cpuset - pin process to a cpu, assigns individual CPUs and memory nodes to cgroups
+* devices - allows or denies access to devices by tasks in a cgroup
 * freezer - suspend/resume tasks in a cgroup
-* memory - limit and track memory usage down to the memory page (or even swap)
-* net_cls - tags net packages with **classid** idetifying the originating cgroup. (Allows QoS)
-* net_prio - dinamically manage network traffic priority
+* memory - lgenerates automatic reports on memory resources used by the tasks in a cgroup, and sets limits on memory use of those tasks
+* net_cls - ags network packets with a class identifier (classid) that allows the Linux traffic controller (tc) to identify packets originating from a particular cgroup. (Allows QoS)
+* net_prio - provides a way to dynamically set the priority of network traffic per each network interface for applications within various cgroups
