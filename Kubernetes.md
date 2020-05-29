@@ -25,7 +25,7 @@ Docker Swarm X Kubernetes? They are different.
    * volume controller
 
 ## Worker Node
-* **kubelet **- master manages the nodes through kubelet, which is also responsible for the communication back to the master
+* **kubelet**- master manages the nodes through kubelet, which is also responsible for the communication back to the master
 * **kube-proxy** - runs the network proxy on each node and is responsible for managing the IPtables rules
 * **container runtime** - docker, LXC, ...
 * **Pod** - a group of Containers that share a pool of resources (like network namespaces, volumes, cgroups)
