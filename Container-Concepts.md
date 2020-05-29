@@ -135,7 +135,8 @@ $ sudo iptables -L
 ***
 # Cgroups or Control Groups (or Subsystems or Resource Controllers)
 Limits/accounts for/isolates the access of a process to system resources.
-(A subsystem is a kernel component that modifies the behavior of the processes in a cgroup. )
+
+> A subsystem is a kernel component that modifies the behavior of the processes in a cgroup.
 
 * blkio - IO
 * cpu - cpu usage (per cpu)
