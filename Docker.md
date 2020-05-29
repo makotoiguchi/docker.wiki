@@ -1,6 +1,6 @@
 # What is it?
 
-Initially it was just a wrapper on top of Linux Containers with more Functions and Capabilities:
+Initially it was just a Python script, a wrapper on top of Linux Containers with more Functions and Capabilities:
 * package and run an application in a loosely isolated environment called a container
 * Application, instead of machine
 * Build containers with dependencies from source code 
