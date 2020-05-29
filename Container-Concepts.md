@@ -95,7 +95,7 @@ exit
 
 ***
 # Namespaces
-Linux kernel may partition kernel resources so that one group of processes **sees** the same resources allocated to this group, while another group of processes sees different resources.
+Linux kernel may partition kernel resources so that one group of processes **sees** the same resources allocated to this group, while another group of processes sees different resources. It wraps a global resource, so its group of process sees it as their own isolated resource.
 
 * User - security: UIDs and GUIDs. Can be nested up to 32 times
 * IPC - inter process communication inside the same namespace
